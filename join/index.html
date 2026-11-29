@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Запрошення в CHAMPION Karate Club</title>
+<style>
+  body{margin:0;min-height:100vh;font:16px/1.5 -apple-system,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 0%,#1d2a8a 0%,#14145F 40%,#07082A 100%);display:flex;align-items:center;justify-content:center}
+  main{max-width:420px;padding:32px 22px;text-align:center}
+  .over{color:#F5C828;letter-spacing:.25em;font-size:12px;font-weight:700;text-transform:uppercase}
+  h1{font-weight:400;font-size:28px;margin:8px 0 10px}
+  p{color:#c9cbe8;margin:0 0 22px}
+  a.btn{display:block;padding:16px;border-radius:16px;font-weight:700;text-decoration:none;margin:10px 0}
+  .gold{background:linear-gradient(90deg,#FCE48A,#F5C828);color:#14145F}
+  .glass{border:1px solid rgba(255,255,255,.18);color:#fff;background:rgba(255,255,255,.05)}
+  .code{margin-top:22px;font-size:13px;color:#9a9cc4}
+  .code b{display:block;margin-top:6px;font:15px ui-monospace,Menlo,monospace;color:#FCE48A;word-break:break-all;user-select:all}
+</style>
+</head>
+<body>
+<main>
+  <div class="over">Запрошення</div>
+  <h1>CHAMPION Karate Club</h1>
+  <p>Вас запросили в додаток клубу. Якщо додаток уже встановлено — натисніть «Відкрити в додатку».</p>
+  <a class="btn gold" id="open" href="#">Відкрити в додатку</a>
+  <a class="btn glass" href="https://apps.apple.com/app/champion-karate-club/id6840032368">Встановити з App Store</a>
+  <div class="code" id="codebox" hidden>Якщо не відкривається: у додатку натисніть «Маю запрошення» і вставте код:<b id="code"></b></div>
+</main>
+<script>
+  // Код запрошення — після «#», тому він не потрапляє на сервер сторінки.
+  var t = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9_-]/g, '');
+  var deep = 'champion://join/' + t;
+  var open = document.getElementById('open');
+  if (t) {
+    open.href = deep;
+    document.getElementById('code').textContent = t;
+    document.getElementById('codebox').hidden = false;
+    setTimeout(function () { location.href = deep; }, 300);
+  } else {
+    open.hidden = true;
+  }
+</script>
+</body>
+</html>
