@@ -20,14 +20,20 @@
 </head>
 <body>
 <main>
-  <div class="over">Запрошення</div>
+  <div class="over" data-en="Invitation">Запрошення</div>
   <h1>CHAMPION Karate Club</h1>
-  <p>Вас запросили в додаток клубу. Якщо додаток уже встановлено — натисніть «Відкрити в додатку».</p>
-  <a class="btn gold" id="open" href="#">Відкрити в додатку</a>
-  <a class="btn glass" href="https://apps.apple.com/app/champion-karate-club/id6840032368">Встановити з App Store</a>
-  <div class="code" id="codebox" hidden>Якщо не відкривається: у додатку натисніть «Маю запрошення» і вставте код:<b id="code"></b></div>
+  <p data-en="You’ve been invited to the club app. If the app is already installed, tap “Open in the app”.">Вас запросили в додаток клубу. Якщо додаток уже встановлено — натисніть «Відкрити в додатку».</p>
+  <a class="btn gold" id="open" href="#" data-en="Open in the app">Відкрити в додатку</a>
+  <a class="btn glass" href="https://apps.apple.com/app/champion-karate-club/id6840032368" data-en="Get it on the App Store">Встановити з App Store</a>
+  <div class="code" id="codebox" hidden><span data-en="If it doesn’t open, tap “I have an invitation” in the app and paste this code:">Якщо не відкривається: у додатку натисніть «Маю запрошення» і вставте код:</span><b id="code"></b></div>
 </main>
 <script>
+  // Champion NYC: посилання з «?en» — англійською
+  if (/^\?en\b/.test(location.search)) {
+    document.documentElement.lang = 'en';
+    document.title = 'Invitation to CHAMPION Karate Club';
+    document.querySelectorAll('[data-en]').forEach(function (e) { e.textContent = e.getAttribute('data-en'); });
+  }
   // Код запрошення — після «#», тому він не потрапляє на сервер сторінки.
   var t = (location.hash || '').replace(/^#/, '').replace(/[^A-Za-z0-9_-]/g, '');
   var deep = 'champion://join/' + t;
